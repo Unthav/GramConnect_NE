@@ -1,0 +1,6 @@
+export const metadata = { title: "Privacy & security", description: "What GramConnect NE stores, what it never stores, and how the site is protected." };
+export default function Page(){return(<div className="w sec"><p className="k">Our promise</p><h1>Privacy &amp; security</h1><div className="grid">
+<div className="card"><h3>What we store</h3><p>Only combined totals from the research study: how many people took part and the sum of their 1&ndash;5 ratings. Individual responses are not saved.</p></div>
+<div className="card"><h3>What we never store</h3><p>Names, phone numbers, e-mail addresses, IP addresses, locations, device identifiers or browsing history. There are no accounts, cookies or advertising trackers.</p></div>
+<div className="card"><h3>How the site is protected</h3><p>HTTPS with HSTS, a restrictive Content-Security-Policy that only allows this site&rsquo;s own files, clickjacking protection, same-origin checks, server-side validation, bot filtering and a request cap. No third-party scripts, fonts or trackers are loaded, so your browser contacts only this site.</p></div>
+<div className="card"><h3>Your choices</h3><p>The study is voluntary and you can leave at any time. The listing builder works entirely in your browser.</p></div></div></div>)}
