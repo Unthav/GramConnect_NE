@@ -11,7 +11,7 @@ export default function Builder(){
   const pii=Object.values(f).some(v=>PII.test(String(v)));
   const text=`${f.name}\nState: ${f.state}\nOrigin: ${f.area}\nCategory: ${CATEGORIES[f.cat]}\nRecognition: ${f.rec||"Not stated"}\nHow it is made: ${f.how}\nForm & packaging: ${f.form}\nEnquiry route: ${f.route||"Not stated"}`;
   const copy=async()=>{try{await navigator.clipboard.writeText(text);setCopied("Copied. Paste it anywhere.")}catch{setCopied("Copy was blocked. Please select the text above and copy it.")}};
-  return(<div className="two"><form className="card" onSubmit={e=>e.preventDefault()} autoComplete="off">
+  return(<div className="two"><form className="card flat" onSubmit={e=>e.preventDefault()} autoComplete="off">
     <label>Product name<input value={f.name} maxLength={60} onChange={set("name")}/></label>
     <label>State<select value={f.state} onChange={set("state")}>{STATES.map(s=><option key={s}>{s}</option>)}</select></label>
     <label>District or area of origin<input value={f.area} maxLength={50} onChange={set("area")}/></label>
@@ -21,7 +21,7 @@ export default function Builder(){
     <label>Form &amp; packaging<input value={f.form} maxLength={80} placeholder="e.g. whole dried, 250 g pouch" onChange={set("form")}/></label>
     <label>Enquiry route<select value={f.route} onChange={set("route")}><option value="">Not stated</option><option>Via cooperative / SHG</option><option>Via district handicrafts office</option><option>Via producer&rsquo;s own channel</option></select></label>
     <p className="note">Nothing you type here is sent anywhere. It stays in your browser.</p></form>
-  <div className="card"><h3>Presentation score</h3><div className="meter"><i style={{width:score+"%"}}/></div>
+  <div className="card flat"><h3>Presentation score</h3><div className="meter"><i style={{width:score+"%"}}/></div>
     <p><b>{score}</b>/100 · {score>=80?"Buyer-ready":score>=50?"Good start":"Needs more detail"}</p>
     <p className="note">{tips.length?"To improve: "+tips.join("; ")+".":"Every rubric element is present. Well done!"}</p>
     {pii?<p className="err" role="alert">Please remove phone numbers, e-mail addresses or links. Use the enquiry-route menu instead, to keep producers safe.</p>:

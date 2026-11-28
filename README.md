@@ -1,5 +1,7 @@
 # GramConnect North East
 
+© 2026 Unthav. All rights reserved. Design: "Hills and Mist".
+
 A Next.js 16 (App Router, React 19) site for rural producers of the eight North-Eastern states: a catalogue of GI-recognised products, a client-side listing builder with a presentation score, and an anonymous randomised pilot study. Built for NE-REICON 2026.
 
 ## Run locally
@@ -16,7 +18,7 @@ npm run dev     # http://localhost:3000
 
 ## Privacy & security by design
 - Only aggregate counters are stored (n, rating sums, difference sums). No per-person records, IPs, cookies, accounts or analytics.
-- No third-party requests: system fonts, no CDN, no analytics. Security headers in `next.config.mjs`: restrictive CSP (self only), HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy.
+- No third-party requests: fonts bundled via @fontsource (DM Sans, DM Serif Display), no CDN, no analytics. Security headers in `next.config.mjs`: restrictive CSP (self only), HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy.
 - API checks same-origin, content type, size, JSON shape and rating ranges, caps request rate per server instance, and drops bot submissions via a honeypot field.
 - Recommended: turn on Vercel Firewall rate limiting for `/api/study`.
 
